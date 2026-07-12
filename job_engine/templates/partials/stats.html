@@ -1,0 +1,26 @@
+<div id="stats-container" class="stats-grid" hx-get="/partials/stats" hx-trigger="every 3s" hx-swap="outerHTML">
+    <div class="stat-card pending">
+        <div class="value">{{ stats.pending }}</div>
+        <div class="label">Pending</div>
+    </div>
+    <div class="stat-card running">
+        <div class="value">{{ stats.running }}</div>
+        <div class="label">Running</div>
+    </div>
+    <div class="stat-card completed">
+        <div class="value">{{ stats.completed }}</div>
+        <div class="label">Completed</div>
+    </div>
+    <div class="stat-card failed">
+        <div class="value">{{ stats.failed }}</div>
+        <div class="label">Failed</div>
+    </div>
+    <div class="stat-card scheduled">
+        <div class="value">{{ stats.scheduled }}</div>
+        <div class="label">Scheduled</div>
+    </div>
+    <div class="stat-card dead">
+        <div class="value">{{ stats.dead }}</div>
+        <div class="label">Dead Letters</div>
+    </div>
+</div>

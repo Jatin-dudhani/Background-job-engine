@@ -1,0 +1,38 @@
+<div id="dead-section" hx-get="/partials/dead" hx-trigger="every 5s" hx-swap="outerHTML">
+    {% if dead_items %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Handler</th>
+                <th>Attempts</th>
+                <th>Error</th>
+                <th>Died At</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in dead_items %}
+            <tr>
+                <td class="short-id">{{ d.id[:8] }}</td>
+                <td>{{ d.handler }}</td>
+                <td>{{ d.attempts }}/{{ d.max_attempts }}</td>
+                <td class="error-msg">{{ d.last_error or '' }}</td>
+                <td>{{ d.died_at | int | timestamp_to_str }}</td>
+                <td>
+                    <button class="replay-btn"
+                            hx-post="/api/dead/{{ d.id }}/replay"
+                            hx-target="#dead-section"
+                            hx-swap="outerHTML"
+                            hx-trigger="click">
+                        Replay
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color: #999; padding: 12px 0;">No dead letters.</p>
+    {% endif %}
+</div>

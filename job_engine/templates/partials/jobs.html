@@ -1,0 +1,32 @@
+<div hx-get="/partials/jobs" hx-trigger="every 5s" hx-swap="outerHTML">
+    {% if jobs %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Handler</th>
+                <th>Status</th>
+                <th>Queue</th>
+                <th>Priority</th>
+                <th>Attempts</th>
+                <th>Error</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for j in jobs %}
+            <tr>
+                <td class="short-id">{{ j.id[:8] }}</td>
+                <td>{{ j.handler }}</td>
+                <td><span class="badge {{ j.status.value }}">{{ j.status.value }}</span></td>
+                <td>{{ j.queue }}</td>
+                <td>{{ j.priority }}</td>
+                <td>{{ j.attempts }}/{{ j.max_attempts }}</td>
+                <td class="error-msg">{{ j.last_error or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color: #999; padding: 12px 0;">No jobs found.</p>
+    {% endif %}
+</div>

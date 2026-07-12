@@ -1,0 +1,32 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Dist
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.envrc
+.venv/
+venv/
+
+# Planning / docs (generated)
+plan.md
+understand.md

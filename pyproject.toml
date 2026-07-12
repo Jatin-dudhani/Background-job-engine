@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-engine"
+version = "0.1.0"
+description = "Durable background job queue with dead-letter recovery, retries, and idempotency"
+readme = "README.md"
+license = { "text" = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Job Engine" },
+]
+keywords = [
+    "background-jobs", "task-queue", "job-queue", "dead-letter",
+    "sqlite", "retry", "backoff", "idempotency",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Distributed Computing",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "click>=8.0",
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.20",
+    "jinja2>=3.0",
+    "python-multipart>=0.0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/job-engine"
+Source = "https://github.com/yourusername/job-engine"
+Documentation = "https://github.com/yourusername/job-engine"
+
+[project.scripts]
+job-engine = "job_engine.cli:cli"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
