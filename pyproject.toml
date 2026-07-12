@@ -40,9 +40,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/job-engine"
-Source = "https://github.com/yourusername/job-engine"
-Documentation = "https://github.com/yourusername/job-engine"
+Homepage = "https://github.com/Jatin-dudhani/Background-job-engine"
+Source = "https://github.com/Jatin-dudhani/Background-job-engine"
+Documentation = "https://github.com/Jatin-dudhani/Background-job-engine"
 
 [project.scripts]
 job-engine = "job_engine.cli:cli"
